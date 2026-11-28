@@ -1,0 +1,7 @@
+<div>
+<img src="./assets/prysmourne.gif" alt="prysmourne" align="top" width="100%"><br>
+<picture><source media="(max-width: 560px)" srcset="./assets/activity-compact.svg"><img src="./assets/activity.svg" width="100%" align="top" alt="Commit history: 6 commits by prysmourne on default branches of public original projects, 2025-12-01 to 2026-11-28. Stars earned: 0. Most used languages by code size: Rust 72.8%, Objective-C 10.8%, C++ 9.4%, Other 7%."></picture><br>
+<picture><source media="(max-width: 560px)" srcset="./assets/repositories-compact.svg"><img src="./assets/repositories.svg" width="70%" align="top" alt="Popular repositories"></picture><a href="https://t.me/prysmourne"><picture><source media="(max-width: 560px)" srcset="./assets/telegram-compact.svg"><img src="./assets/telegram.svg" width="30%" align="top" alt="Telegram @prysmourne"></picture></a><br>
+<a href="https://github.com/prysmourne/ZET"><picture><source media="(max-width: 560px)" srcset="./assets/repo-1-compact.svg"><img src="./assets/repo-1.svg" width="100%" align="top" alt="ZET (pinned) · Rust · 0 stars. Remote play and desktop streaming."></picture></a><br>
+<a href="https://github.com/prysmourne/deadlock-randomizer"><picture><source media="(max-width: 560px)" srcset="./assets/repo-2-compact.svg"><img src="./assets/repo-2.svg" width="100%" align="top" alt="deadlock-randomizer · C++ · 0 stars. Random heroes and item builds for Deadlock."></picture></a>
+</div>

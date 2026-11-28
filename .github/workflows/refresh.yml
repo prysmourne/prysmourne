@@ -1,0 +1,28 @@
+name: Refresh public profile
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install 'fonttools==4.62.1'
+      - run: python3 scripts/render.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish updated statistics
+        run: |
+          git add -- README.md assets/*.svg
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public profile statistics'
+            git push
+          fi
