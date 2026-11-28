@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="4" viewBox="0 0 1000 4" preserveAspectRatio="none">
+  <style>
+    .tone-0{fill:#393939}.tone-1{fill:#747474}.tone-2{fill:#999}.tone-3{fill:#bdbdbd}
+    @media(prefers-color-scheme:dark){.tone-0{fill:#c5c5c5}.tone-1{fill:#8e8e8e}.tone-2{fill:#666}.tone-3{fill:#484848}}
+  </style>
+  <rect class="tone-0" x="0" width="728" height="4"/>
+  <rect class="tone-1" x="728" width="108" height="4"/>
+  <rect class="tone-2" x="836" width="94" height="4"/>
+  <rect class="tone-3" x="930" width="70" height="4"/>
+</svg>

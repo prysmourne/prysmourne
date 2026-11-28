@@ -3,16 +3,10 @@
 import json
 import os
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
-from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 OWNER = "prysmourne"
-SUMMARIES = {
-    "ZET": "Remote play and desktop streaming.",
-    "deadlock-randomizer": "Random heroes and item builds for Deadlock.",
-}
 
 
 def api(path, params=None):
@@ -39,35 +33,12 @@ def pages(path, **params):
         page += 1
 
 
-def load():
-    end = datetime.now(timezone.utc).date()
-    start = end - timedelta(days=end.weekday(), weeks=51)
-    counts = [0] * ((end - start).days + 1)
-    repos, languages = [], Counter()
+def language_shares():
+    languages = Counter()
     for repo in pages(f"/users/{OWNER}/repos", type="owner"):
         if repo["private"] or repo["fork"] or repo["name"].lower() == OWNER:
             continue
-        name = repo["name"]
-        path = f"/repos/{OWNER}/{name}"
-        languages.update(api(path + "/languages"))
-        summary = SUMMARIES.get(name, repo["description"] or "")
-        repos.append((name, repo["language"] or "", repo["stargazers_count"], summary))
-        try:
-            for commit in pages(
-                path + "/commits", author=OWNER, since=f"{start}T00:00:00Z"
-            ):
-                index = (
-                    date.fromisoformat(commit["commit"]["author"]["date"][:10]) - start
-                ).days
-                if 0 <= index < len(counts):
-                    counts[index] += 1
-        except HTTPError as error:
-            if (
-                error.code != 409
-                or "Git Repository is empty" not in error.read().decode()
-            ):
-                raise
-    ranked = sorted(repos, key=lambda r: (r[0] != "ZET", -r[2], r[0].lower()))[:3]
+        languages.update(api(f"/repos/{OWNER}/{repo['name']}/languages"))
     top = languages.most_common(3)
     if others := sum(languages.values()) - sum(v for _, v in top):
         top.append(("Other", others))
@@ -79,6 +50,4 @@ def load():
         : 1000 - sum(tenths)
     ]:
         tenths[index] += 1
-    colors = ["#f3f3f3", "#bbbbbb", "#858585", "#515151"]
-    langs = [(name, tenths[i] / 10, colors[i]) for i, (name, _) in enumerate(top)]
-    return start, end, counts, sum(r[2] for r in repos), ranked, langs
+    return [(name, tenths[i]) for i, (name, _) in enumerate(top)]
